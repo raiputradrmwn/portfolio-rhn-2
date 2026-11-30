@@ -13,6 +13,7 @@ export const careerList: CareerItem[] = [
   {
     id: "xlsmart",
     company: "PT XLSMART Telecom Sejahtera Tbk",
+    logo: "/icon/xlsmart.png",
     position: "L2 Application Support",
     type: "Full-time · Jakarta",
     period: "Jun 2026 - Present",
