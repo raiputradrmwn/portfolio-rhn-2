@@ -3,6 +3,7 @@ import CareerSection from "@/sections/CareerSection";
 import ContactSection from "@/sections/ContactSection";
 import EducationSection from "@/sections/EducationSection";
 import HomeSection from "@/sections/HomeSection";
+import ProjectsSection from "@/sections/ProjectsSection";
 import SkillsSection from "@/sections/SkillsSection";
 
 export default function Home() {
@@ -11,7 +12,7 @@ export default function Home() {
       <HomeSection />
       <AboutSection />
       <CareerSection />
-      {/* <ProjectsSection /> disembunyikan dulu, tinggal aktifkan lagi */}
+      <ProjectsSection />
       <SkillsSection />
       <EducationSection />
       <ContactSection />
