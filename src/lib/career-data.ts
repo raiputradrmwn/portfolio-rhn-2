@@ -11,14 +11,14 @@ export interface CareerItem {
 
 export const careerList: CareerItem[] = [
   {
-    id: "idstar",
-    company: "PT IDstar Cipta Teknologi",
-    logo: "/icon/idstar.png",
+    id: "xlsmart",
+    company: "PT XLSMART Telecom Sejahtera Tbk",
+    logo: "/icon/xlsmart.png",
     position: "L2 Application Support",
-    type: "Assigned at XLSMART Telecom",
+    type: "Contract",
     period: "Jun 2026 - Present",
     description:
-      "Working at XLSMART Telecom (via IDstar), providing L2 production support for its digital platforms running on Kubernetes in Tencent Cloud.",
+      "Providing L2 production support for XLSMART's telecom digital platforms running on Kubernetes in Tencent Cloud: incident triage, root cause analysis and production change deployments.",
     highlights: [
       "Provide L2 production support for telecom digital platforms (customer apps, partner APIs and web portals) running on Kubernetes in Tencent Cloud, covering alert triage, investigation, escalation and root cause analysis in a rotating shift schedule.",
       "Monitor and troubleshoot production incidents using Grafana, Tencent APM, Cloud Log Service (CLS) and kubectl, identifying root causes across application, infrastructure and dependency issues.",

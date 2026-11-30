@@ -17,7 +17,7 @@ export const site = {
 export const navLinks = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  // { id: "projects", label: "Projects" }, // disembunyikan dulu
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
@@ -43,6 +43,21 @@ export const certifications = [
     name: "Bangkit Academy 2024 · Mobile Development",
     issuer: "Google, GoTo, Traveloka",
     period: "Feb 2024 - Jul 2024",
+  },
+];
+
+export const awards = [
+  {
+    name: "Best Paper Award · ICAST 2026",
+    issuer: "International Conference on Applied Science and Technology (IEEE Indonesia Section / ISAS), Surabaya",
+    period: "Oct 2026",
+    detail: "Awarded Best Paper as first author.",
+  },
+  {
+    name: "Best Paper Award · IES 2026",
+    issuer: "28th International Electronics Symposium (IEEE Indonesia Section / PENS), Yogyakarta",
+    period: "Aug 2026",
+    detail: "Best Paper in the Knowledge Base and Engineering track as first author.",
   },
 ];
 

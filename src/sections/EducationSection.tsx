@@ -1,6 +1,6 @@
-import { IconAward, IconSchool, IconUsers } from "@tabler/icons-react";
+import { IconCertificate, IconSchool, IconTrophy, IconUsers } from "@tabler/icons-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
-import { certifications, education, organizations } from "@/lib/site";
+import { awards, certifications, education, organizations } from "@/lib/site";
 
 function Row({ title, sub, period, detail }: { title: string; sub: string; period: string; detail?: string }) {
   return (
@@ -23,7 +23,12 @@ export default function EducationSection() {
       rows: education.map((e) => ({ title: e.degree, sub: e.school, period: e.period, detail: e.detail })),
     },
     {
-      icon: <IconAward size={20} />,
+      icon: <IconTrophy size={20} />,
+      title: "Awards",
+      rows: awards.map((a) => ({ title: a.name, sub: a.issuer, period: a.period, detail: a.detail })),
+    },
+    {
+      icon: <IconCertificate size={20} />,
       title: "Courses & Certifications",
       rows: certifications.map((c) => ({ title: c.name, sub: c.issuer, period: c.period })),
     },
@@ -37,7 +42,7 @@ export default function EducationSection() {
   return (
     <section id="education" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8">
       <SectionHeading title="Education" />
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {blocks.map((b, i) => (
           <Reveal key={b.title} delay={i * 0.06} className="rounded-3xl border border-border bg-card p-6 sm:p-7">
             <div className="mb-6 flex items-center gap-3">

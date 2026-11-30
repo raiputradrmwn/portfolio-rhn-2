@@ -2,36 +2,14 @@ import { IconArrowUpRight, IconLock } from "@tabler/icons-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { projectList } from "@/lib/project-data";
 
-function Cover({ title, image }: { title: string; image?: string }) {
-  if (image) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={image} alt={`Screenshot of ${title}`} className="h-full w-full object-cover" loading="lazy" />;
-  }
-  // Placeholder: ganti dengan screenshot asli lewat field `image` di project-data.ts
-  return (
-    <div className="relative grid h-full w-full place-items-center bg-muted">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.12)_1px,transparent_1px)] bg-[size:14px_14px]"
-      />
-      <span className="relative px-6 text-center text-2xl font-bold tracking-tight text-muted-foreground/80 transition-transform duration-500 group-hover:scale-105">
-        {title}
-      </span>
-    </div>
-  );
-}
-
 export default function ProjectsSection() {
   return (
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8">
       <SectionHeading title="Projects" />
       <div className="grid gap-5 md:grid-cols-2">
         {projectList.map((p, i) => (
-          <Reveal key={p.id} delay={(i % 2) * 0.08} className={i === 0 ? "md:col-span-2" : undefined}>
+          <Reveal key={p.id} delay={(i % 2) * 0.08}>
             <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10">
-              <div className={i === 0 ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[16/9]"}>
-                <Cover title={p.title} image={p.image} />
-              </div>
               <div className="flex flex-1 flex-col p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
                   <span>{p.org}</span>
