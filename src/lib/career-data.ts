@@ -15,7 +15,7 @@ export const careerList: CareerItem[] = [
     company: "PT XLSMART Telecom Sejahtera Tbk",
     logo: "/icon/xlsmart.png",
     position: "L2 Application Support",
-    type: "Jakarta, Indonesia",
+    type: "Contract",
     period: "Jun 2026 - Present",
     description:
       "Providing L2 production support for XLSMART's telecom digital platforms running on Kubernetes in Tencent Cloud: incident triage, root cause analysis and production change deployments.",
