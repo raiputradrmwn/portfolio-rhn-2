@@ -1,4 +1,4 @@
-import { IconAward, IconCertificate, IconSchool, IconTrophy, IconUsers } from "@tabler/icons-react";
+import { IconCertificate, IconSchool, IconTrophy, IconUsers } from "@tabler/icons-react";
 import { Reveal, SectionHeading } from "@/components/Reveal";
 import { awards, certifications, education, organizations } from "@/lib/site";
 
