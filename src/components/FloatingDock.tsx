@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { IconBriefcase2, IconCode, IconHome, IconMail, IconSchool, IconUser } from "@tabler/icons-react";
+import { IconBriefcase2, IconCode, IconFolder, IconHome, IconMail, IconSchool, IconUser } from "@tabler/icons-react";
 import { FloatingDock } from "@/components/ui/floating-dock";
 
 const sections = [
   { id: "home", title: "Home", Icon: IconHome },
   { id: "about", title: "About", Icon: IconUser },
   { id: "experience", title: "Experience", Icon: IconBriefcase2 },
+  { id: "projects", title: "Projects", Icon: IconFolder },
   { id: "skills", title: "Skills", Icon: IconCode },
   { id: "education", title: "Education", Icon: IconSchool },
   { id: "contact", title: "Contact", Icon: IconMail },

@@ -1,5 +1,6 @@
 import { IconArrowUpRight, IconDownload, IconMail } from "@tabler/icons-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import PinIcon from "@/components/pins/PinIcon";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -12,17 +13,13 @@ const links = [
 export default function ContactSection() {
   return (
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-28 pt-24 sm:px-8">
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-14 text-background sm:px-14 sm:py-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--background)/0.12)_1px,transparent_1px)] bg-[size:18px_18px] [mask-image:radial-gradient(ellipse_at_top_right,#000,transparent_70%)]"
-        />
+      <Reveal data-pins className="relative overflow-hidden rounded-[2rem] bg-foreground px-6 py-14 text-background sm:px-14 sm:py-20">
+        <PinIcon icon={<IconMail />} from="#fb7a5c" to="#ea4b6a" className="absolute right-10 top-8 hidden w-56 text-background md:block lg:right-16 lg:w-64" />
         <div className="relative">
-          <p className="text-sm font-medium opacity-60">Contact</p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h2 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
             Let&apos;s talk.
           </h2>
-          <p className="mt-4 max-w-xl opacity-70">I&apos;m based in {site.location}. Email is the fastest way to reach me.</p>
+          <p className="mt-4 max-w-sm opacity-70">I&apos;m based in {site.location}. Email is the fastest way to reach me.</p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a
@@ -40,7 +37,7 @@ export default function ContactSection() {
             </a>
           </div>
 
-          <ul className="mt-12 grid gap-3 sm:grid-cols-3">
+          <ul className="relative mt-14 grid gap-3 sm:grid-cols-3">
             {links.map((l) => (
               <li key={l.label}>
                 <a
