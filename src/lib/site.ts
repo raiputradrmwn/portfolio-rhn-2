@@ -1,5 +1,5 @@
-// Ganti NEXT_PUBLIC_SITE_URL di .env saat sudah deploy (dipakai untuk SEO, sitemap, OG).
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Alamat situs untuk SEO, sitemap, dan pratinjau tautan. Bisa ditimpa lewat NEXT_PUBLIC_SITE_URL.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.raidrmwn.my.id";
 
 export const site = {
   name: "Raihan Putra Darmawan",
