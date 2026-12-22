@@ -6,7 +6,7 @@ export interface ProjectItem {
   period: string;
   description: string;
   stack: string[];
-  link?: string; // live demo, kosong = "Link coming soon"
+  link?: string; // live demo, kosong = tanpa tombol
   repo?: string; // link GitHub, opsional
   image?: string; // screenshot di /public, kosong = placeholder
 }
@@ -43,7 +43,6 @@ export const projectList: ProjectItem[] = [
     description:
       "Built the recruitment website frontend, including a form that submits applicant data to the database.",
     stack: ["Next.js", "Tailwind CSS", "Shadcn UI", "Git"],
-    link: "https://cyberrecruitment-hanntuu.vercel.app/",
   },
   {
     id: "probox",

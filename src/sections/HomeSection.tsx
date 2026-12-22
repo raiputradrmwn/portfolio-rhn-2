@@ -1,14 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { IconArrowUpRight, IconDownload, IconMapPin } from "@tabler/icons-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import PinBoard from "@/components/pins/PinBoard";
 import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-// Semuanya sesuai CV: frontend, backend Go, lalu support production di Kubernetes.
-const WORDS = ["build interfaces", "write Go APIs", "monitor clusters", "debug production"];
-
 const facts = [
   { label: "Focus", value: "Kubernetes, CI/CD, monitoring" },
   { label: "Built with", value: "Next.js, Go, PostgreSQL" },
@@ -23,7 +21,7 @@ function WaveLine({ text, delay = 0, className }: { text: string; delay?: number
   const [hover, setHover] = useState<number | null>(null);
   const reduce = useReducedMotion();
   return (
-    <span className={`block overflow-hidden pb-[0.1em] ${className ?? ""}`} aria-hidden onMouseLeave={() => setHover(null)}>
+    <span className={`block overflow-hidden whitespace-nowrap pb-[0.1em] ${className ?? ""}`} aria-hidden onMouseLeave={() => setHover(null)}>
       {text.split("").map((ch, i) => {
         const d = hover === null ? 99 : Math.abs(hover - i);
         const lift = reduce ? 0 : Math.max(0, 1 - d / 3) * -0.14;
@@ -50,161 +48,31 @@ function WaveLine({ text, delay = 0, className }: { text: string; delay?: number
   );
 }
 
-/** Kata yang berganti; ukuran, tinggi baris dan ketebalan sama dengan kalimatnya. */
-function RotatingWord() {
-  const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2200);
-    return () => clearInterval(t);
-  }, [reduce]);
-
-  // Semua kata ditumpuk di satu sel grid: lebar = kata terpanjang, tidak pernah saling timpa.
-  return (
-    <span className="relative inline-grid overflow-hidden whitespace-nowrap align-bottom">
-      {WORDS.map((w, k) => {
-        const state = k === i ? "in" : k === (i - 1 + WORDS.length) % WORDS.length ? "out" : "wait";
-        return (
-          <motion.span
-            key={w}
-            aria-hidden={k !== i}
-            className="text-foreground [grid-area:1/1]"
-            initial={false}
-            animate={{
-              y: state === "in" ? "0%" : state === "out" ? "-110%" : "110%",
-              opacity: state === "in" ? 1 : 0,
-            }}
-            transition={{ duration: state === "wait" ? 0 : 0.5, ease: EASE }}
-          >
-            {w}.
-          </motion.span>
-        );
-      })}
-    </span>
-  );
-}
-
-/** Latar: garis scan sekali saat load, lalu "paket" cahaya yang berjalan di jalur grid. */
-const BEAMS = [
-  { dir: "h", line: 3, delay: 1.2, dur: 6 },
-  { dir: "h", line: 8, delay: 4.5, dur: 7.5 },
-  { dir: "h", line: 12, delay: 2.6, dur: 6.5 },
-  { dir: "v", line: 4, delay: 2.0, dur: 5.5 },
-  { dir: "v", line: 15, delay: 5.2, dur: 6 },
-  { dir: "v", line: 22, delay: 3.4, dur: 7 },
-] as const;
-
-function GridMotion() {
-  const reduce = useReducedMotion();
-  if (reduce) return null;
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_40%,transparent_100%)]">
-      <motion.div
-        className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-foreground/60 to-transparent"
-        initial={{ top: "0%", opacity: 1 }}
-        animate={{ top: "100%", opacity: 0 }}
-        transition={{ duration: 1.8, ease: "easeInOut", delay: 0.1 }}
-      />
-      {BEAMS.map((b, k) =>
-        b.dir === "h" ? (
-          <motion.span
-            key={k}
-            className="absolute h-px w-28 bg-gradient-to-r from-transparent via-foreground/70 to-transparent"
-            style={{ top: b.line * 56 }}
-            initial={{ left: "-10%" }}
-            animate={{ left: "110%" }}
-            transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, repeatDelay: 3, ease: "linear" }}
-          />
-        ) : (
-          <motion.span
-            key={k}
-            className="absolute h-28 w-px bg-gradient-to-b from-transparent via-foreground/70 to-transparent"
-            style={{ left: b.line * 56 }}
-            initial={{ top: "-15%" }}
-            animate={{ top: "110%" }}
-            transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, repeatDelay: 4, ease: "linear" }}
-          />
-        )
-      )}
-    </div>
-  );
-}
-
-/** Jam lokal Tangerang (WIB). */
-function LocalTime() {
-  const [now, setNow] = useState<string>("");
-  useEffect(() => {
-    const fmt = () =>
-      new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date());
-    setNow(fmt());
-    const t = setInterval(() => setNow(fmt()), 15_000);
-    return () => clearInterval(t);
-  }, []);
-  return <span className="tabular-nums">{now ? `${now} WIB` : "WIB"}</span>;
-}
-
 export default function HomeSection() {
-  const ref = useRef<HTMLElement>(null);
-
-  // Spotlight: grid lebih terang di sekitar kursor.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !window.matchMedia("(hover: hover)").matches) return;
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    el.addEventListener("pointermove", onMove);
-    return () => el.removeEventListener("pointermove", onMove);
-  }, []);
-
-  const gridBg =
-    "bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:56px_56px]";
-
   return (
     <section
       id="home"
-      ref={ref}
-      className="group/hero relative flex min-h-[92svh] items-center overflow-hidden pt-28 pb-16 [--mx:50%] [--my:35%] sm:pt-32"
+      className="relative flex min-h-[92svh] items-center overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24 lg:pt-20"
     >
-      {/* grid dasar */}
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 -z-10 ${gridBg} [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_40%,transparent_100%)]`}
-      />
-      <GridMotion />
-      {/* grid terang mengikuti kursor */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.35)_1px,transparent_1px)] bg-[size:56px_56px] opacity-0 transition-opacity duration-500 [mask-image:radial-gradient(260px_circle_at_var(--mx)_var(--my),#000,transparent_70%)] group-hover/hero:opacity-100"
-      />
-
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto grid w-full max-w-6xl gap-y-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-x-8">
+        <div className="min-w-0">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="flex flex-col items-start gap-4"
+          className="flex flex-col items-start gap-1"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-            <IconMapPin size={14} />
-            {site.location}
-            <span className="h-3 w-px bg-border" />
-            <LocalTime />
-          </span>
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">{site.role}</span>
+          <p className="flex items-center gap-1.5 text-muted-foreground"><IconMapPin size={17} aria-hidden />{site.location}</p>
         </motion.div>
 
-        <h1 className="mt-6 text-[clamp(3rem,11.5vw,9rem)] font-bold leading-[0.92] tracking-[-0.045em]">
+        <h1 className="mt-6 text-[clamp(3rem,13vw,5.75rem)] lg:text-[clamp(3.25rem,5.3vw,4.9rem)] font-bold leading-[0.92] tracking-[-0.045em]">
           <span className="sr-only">Raihan Putra Darmawan</span>
           <WaveLine text="Raihan Putra" delay={0.1} />
           <span className="flex items-end">
             <WaveLine text="Darmawan" delay={0.45} className="text-muted-foreground" />
             <motion.span
               aria-hidden
-              className="mb-[0.12em] ml-[0.04em] inline-block h-[0.16em] w-[0.16em] rounded-full bg-foreground motion-safe:animate-[pulse_2.4s_ease-in-out_infinite]"
+              className="mb-[0.12em] ml-[0.04em] inline-block h-[0.16em] w-[0.16em] rounded-full bg-foreground"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 300, damping: 14, delay: 0.95 }}
@@ -216,11 +84,10 @@ export default function HomeSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.9 }}
-          className="mt-12 grid gap-10 border-t border-border pt-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16"
+          className="mt-8"
         >
-          <div>
             <p className="max-w-lg text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              I&apos;ve built frontends in Next.js and backends in Go. These days I support production apps on Kubernetes. I <RotatingWord />
+              I&apos;ve built frontends in Next.js and backends in Go. These days I support production apps on Kubernetes.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -247,29 +114,25 @@ export default function HomeSection() {
                 </a>
               </div>
             </div>
-          </div>
-
-          <dl className="divide-y divide-border text-sm sm:text-base">
+        </motion.div>
+        </div>
+        <PinBoard />
+        <dl className="grid gap-x-8 border-t border-border pt-6 text-sm sm:grid-cols-3 lg:col-span-2">
             {facts.map((f, i) => (
               <motion.div
                 key={f.label}
-                initial={{ opacity: 0, x: 12 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE, delay: 1 + i * 0.08 }}
-                className="group/row grid grid-cols-[110px_1fr] gap-4 py-3 first:pt-0 sm:grid-cols-[130px_1fr]"
+                className="py-2"
               >
-                <dt className="text-muted-foreground transition-colors group-hover/row:text-foreground">{f.label}</dt>
-                <dd className="font-medium transition-transform duration-300 group-hover/row:translate-x-1">{f.value}</dd>
+                <dt className="text-muted-foreground">{f.label}</dt>
+                <dd className="mt-1 font-medium">{f.value}</dd>
               </motion.div>
             ))}
           </dl>
-        </motion.div>
       </div>
 
-      {/* scroll cue: garis tipis yang mengalir */}
-      <div aria-hidden className="absolute bottom-8 left-1/2 hidden h-12 w-px -translate-x-1/2 overflow-hidden bg-border lg:block">
-        <span className="block h-1/2 w-full bg-foreground motion-safe:animate-[scrollcue_1.8s_ease-in-out_infinite]" />
-      </div>
     </section>
   );
 }

@@ -1,31 +1,25 @@
-"use client";
-import { useMemo } from "react";
-import MarqueeElement from "@/components/MarqueeElement";
-import SkillCard from "@/components/skill/SkillCard";
 import { Reveal, SectionHeading } from "@/components/Reveal";
-import { STACKS } from "@/lib/skill-icon";
+
+// Hanya skill yang ada di CV, dikelompokkan menurut pekerjaannya.
+const groups = [
+  { title: "Frontend", items: ["Next.js", "React.js", "Vue.js", "TypeScript", "JavaScript", "Tailwind CSS", "Shadcn UI", "Bootstrap", "HTML", "CSS"] },
+  { title: "Backend", items: ["Go", "Node.js", "Express.js", "Laravel", "PostgreSQL", "MySQL", "Postman"] },
+  { title: "Operations", items: ["Kubernetes", "Grafana", "ArgoCD", "GitLab CI/CD", "Linux", "Git"] },
+  { title: "Mobile, devices and design", items: ["Kotlin", "ESP32", "Arduino", "Figma"] },
+];
 
 export default function SkillsSection() {
-  const rows = useMemo(() => {
-    const all = Object.entries(STACKS);
-    const half = Math.ceil(all.length / 2);
-    return [all.slice(0, half), all.slice(half)];
-  }, []);
-
   return (
     <section id="skills" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24 sm:px-8">
       <SectionHeading title="Skills" />
-
-      {/* marquee tetap di dalam lebar konten, tepinya memudar */}
-      <Reveal className="flex flex-col space-y-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-        {rows.map((items, row) => (
-          <MarqueeElement key={row} direction={row === 0 ? "left" : "right"}>
-            {items.map(([name, icon]) => (
-              <SkillCard key={name} name={name} icon={icon} />
-            ))}
-          </MarqueeElement>
+      <dl>
+        {groups.map((g) => (
+          <Reveal key={g.title} className="grid gap-x-10 gap-y-2 border-b border-border py-6 first:pt-0 last:border-0 sm:grid-cols-[180px_1fr]">
+            <dt className="text-muted-foreground sm:pt-1.5">{g.title}</dt>
+            <dd className="text-xl font-medium leading-relaxed tracking-tight sm:text-2xl sm:leading-relaxed">{g.items.join(", ")}</dd>
+          </Reveal>
         ))}
-      </Reveal>
+      </dl>
     </section>
   );
 }

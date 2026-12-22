@@ -135,4 +135,6 @@
 
 ::selection { background: hsl(var(--brand) / 0.3); }
 
-@keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+/* Ganti tema: lingkaran digambar oleh ThemeToggle, jadi pudar bawaan browser dimatikan. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching * { transition: none !important; }
